@@ -10,7 +10,7 @@
         {
             "id": 2,
             "nome": "Veja Multiuso",
-            "categoria": "Material de Limpeza",
+            "categoria": "Limpeza",
             "quantidade": 12,
             "validade": "00/00/0000"
         }
@@ -19,7 +19,7 @@
         {
             "id": 1,
             "nome": "Jogo de Xadrez",
-            "categoria": "Material Recreativo",
+            "categoria": "Outros",
             "quantidade": 2,
             "validade": "00/00/0000"
         },
@@ -35,14 +35,14 @@
         {
             "id": 1,
             "nome": "Tablets",
-            "categoria": "Material de Tecnologia",
+            "categoria": "Outros",
             "quantidade": 7,
             "validade": "00/00/0000"
         },
         {
             "id": 2,
             "nome": "Pano de Espanar",
-            "categoria": "Material de Limpeza",
+            "categoria": "Limpeza",
             "quantidade": 5,
             "validade": "00/00/0000"
         }

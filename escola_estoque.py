@@ -16,11 +16,11 @@ def inserirProduto(cnpj_escola_logada):
     estoque_da_escola = estoques.setdefault(cnpj_escola_logada, [])
     
     print("\n--- Inserir Novo Produto ---")
-    nome = input("Nome do produto: ")
-    categoria = input("Categoria: ")
-    quantidade = int(input("Quantidade: "))
-    validade = input("Validade (DD/MM/AAAA): ")
-    
+    nome = padronizar_nome_produto()
+    categoria = padronizar_categoria_produto()
+    quantidade = padronizar_quantidade_produto()
+    validade = padronizar_validade_produto()
+
     novo_produto = {
         "id": util.gerar_id(estoque_da_escola),
         "nome": nome,
@@ -44,10 +44,10 @@ def retiradaDeProduto(cnpj_escola_logada):
 
     
     print("\n--- Retirada de Produto ---")
-    id_produto = int(input("Informe o ID do produto: "))
-    setor_solicitante = input("Setor solicitante (ex: Cantina, Diretoria): ")
-    qtd_retirar = int(input("Quantidade solicitada: "))
-    
+    id_produto = padronizar_id_produto()
+    setor_solicitante = padronizar_setor_solicitante()
+    qtd_retirar = padronizar_quantidade_retirada()
+
     for produto in estoque_da_escola:
         if produto["id"] == id_produto:
             if produto["quantidade"] >= qtd_retirar:
@@ -95,3 +95,64 @@ def consultarEstoque(cnpj_escola_logada):
         print(f"ID: {p['id']:03d} | Nome: {p['nome']:<15} | Categoria: {p['categoria']:<10} | Qtd: {p['quantidade']:<4} | Validade: {p['validade']}")
     input("\nPressione Enter para voltar ao menu...")
     util.limpa_tela()
+
+
+
+
+
+#PADRONIZA ENTRADA PRODUTO
+def padronizar_nome_produto():
+    nome = input("Digite o nome do produto: ")
+    return nome.title()
+
+def padronizar_categoria_produto():
+    categorias = ["Alimentos", "Material Escolar", "Limpeza", "Higiene Pessoal", "Outros"]
+    for i in range(len(categorias)):
+        print(f"{i + 1}. {categorias[i]}")
+    opcao = input("Digite o número correspondente à categoria: ")
+    if not opcao.isdigit() or int(opcao) < 1 or int(opcao) > len(categorias):
+        print("Opção inválida. Tente novamente.")
+        return padronizar_categoria_produto()
+    return categorias[int(opcao) - 1]
+
+def padronizar_validade_produto():
+    print("Validade indeterminada deve ser informada como '00/00/0000'.")
+    validade = input("Digite a validade (DD/MM/AAAA): ")
+    if len(validade) != 10 or validade[2] != "/" or validade[5] != "/":
+        print("Formato inválido. Tente novamente.")
+        return padronizar_validade_produto()
+    return validade
+
+def padronizar_quantidade_produto():
+    quantidade = input("Digite a quantidade: ")
+    if not quantidade.isdigit() or int(quantidade) <= 0:
+        print("Quantidade inválida. Tente novamente.")
+        return padronizar_quantidade_produto()
+    return int(quantidade)
+
+
+
+#PADRONIZA ENTRADA RETIRADA
+def padronizar_setor_solicitante():
+    setores = ["Administração", "Docência", "Serviços Gerais", "Biblioteca", "Laboratório", "Outros"]
+    for i in range(len(setores)):
+        print(f"{i + 1}. {setores[i]}")
+    opcao = input("Digite o número correspondente ao setor solicitante: ")
+    if not opcao.isdigit() or int(opcao) < 1 or int(opcao) > len(setores):
+        print("Opção inválida. Tente novamente.")
+        return padronizar_setor_solicitante()
+    return setores[int(opcao) - 1]
+
+def padronizar_quantidade_retirada():
+    quantidade = input("Digite a quantidade a ser retirada: ")
+    if not quantidade.isdigit() or int(quantidade) <= 0:
+        print("Quantidade inválida. Tente novamente.")
+        return padronizar_quantidade_retirada()
+    return int(quantidade)
+
+def padronizar_id_produto():
+    id_digitado = input("Informe o ID do produto: ")
+    if not id_digitado.isdigit():
+        print("ID inválido. Tente novamente.")
+        return padronizar_id_produto()
+    return int(id_digitado)
